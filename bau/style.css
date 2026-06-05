@@ -1,0 +1,196 @@
+
+:root {
+    --bg-principal: #121214;
+    --bg-card: #1f1f23;
+    --borda-suave: #323238;
+    --texto-claro: #e1e1e6;
+    --cor-primaria: #8257e5;
+    --cor-primaria-hover: #9466ff;
+    --alerta-critico: #f75a68;
+    --ouro: #e1b12c;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-claro);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--borda-suave);
+    padding-bottom: 15px;
+}
+
+#painelDimensoes {
+    background-color: #29292e;
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-family: monospace;
+    color: #00b37e;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+@media(min-width: 768px) {
+    .container {
+        grid-template-columns: 1fr 2fr;
+    }
+    .secao-inventario {
+        grid-column: span 2;
+    }
+}
+
+
+section {
+    background-color: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--borda-suave);
+}
+
+h2 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--borda-suave);
+    padding-bottom: 10px;
+    color: var(--cor-primaria);
+}
+
+.grupo-input {
+    margin-bottom: 15px;
+}
+
+.grupo-input label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.grupo-input input, .grupo-input select {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borda-suave);
+    color: var(--texto-claro);
+    border-radius: 4px;
+}
+
+button {
+    background-color: var(--cor-primaria);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+button:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+
+.botoes-controle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+#painelResultadoOuro {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.sucesso-ouro {
+    background-color: #015f43;
+    color: var(--ouro);
+    border: 1px solid #00b37e;
+}
+
+.erro-ouro {
+    background-color: #2d0a0a;
+    color: var(--alerta-critico);
+    border: 1px solid var(--alerta-critico);
+}
+
+.grid-inventario {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-item {
+    background-color: var(--bg-principal);
+    border: 2px solid var(--borda-suave);
+    border-radius: 6px;
+    padding: 15px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 4px;
+    background-color: #29292e;
+    margin-bottom: 10px;
+}
+
+.card-item h3 {
+    margin: 10px 0 5px 0;
+    font-size: 1.2rem;
+}
+
+.badge-categoria {
+    background-color: var(--borda-suave);
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    border-radius: 12px;
+    align-self: flex-start;
+}
+
+.tag-alerta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--alerta-critico);
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite;
+}
+
+.card-item.critico {
+    border-color: var(--alerta-critico);
+    box-shadow: 0 0 8px rgba(247, 90, 104, 0.4);
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
